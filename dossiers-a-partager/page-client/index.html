@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>DOAN · Khaliat Al Nahl — Project space</title>
+<style>
+:root{--ink:#1a1612;--mut:#6d6254;--bg:#faf6ef;--card:#fffdf8;--line:#e2d9c8;--gold:#b8893a;--dark:#14100c;--grn:#2f7d4f;--red:#a3341f;--amb:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+.serif{font-family:'Liberation Serif',Georgia,'Times New Roman',serif}
+header{background:var(--dark);color:#f3ecdd;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--gold)}
+.logo{width:40px;height:40px;border:1.5px solid #c9a24f;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e0bd6a;font-family:'Liberation Serif',serif;font-size:22px}
+header .t{flex:1;min-width:200px}header .t b{display:block;font-family:'Liberation Serif',serif;font-weight:400;font-size:19px}header .t small{color:#bfae8a;letter-spacing:2px;font-size:10px}
+header .who{font-size:12px;color:#d8cdb8;display:flex;gap:10px;align-items:center}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;color:var(--ink)}
+button.p{background:var(--dark);color:#f3ecdd;border-color:var(--dark)}button.g{background:var(--gold);color:#fff;border-color:var(--gold)}
+button:hover{filter:brightness(.97)}
+nav{display:flex;gap:4px;padding:10px 22px 0;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto}
+nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
+nav .bd{display:inline-block;background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;margin-left:5px}
+main{max-width:980px;margin:0 auto;padding:22px}
+h1{font-family:'Liberation Serif',serif;font-weight:400;font-size:28px;margin-bottom:4px}h2{font-family:'Liberation Serif',serif;font-weight:400;font-size:20px;margin:22px 0 10px;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.sub{color:var(--mut);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi .n{font-family:'Liberation Serif',serif;font-size:30px}.kpi .l{color:var(--mut);font-size:12px;letter-spacing:.5px}
+.bar{height:8px;background:#eee5d4;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.chip{display:inline-block;border-radius:10px;padding:1px 9px;font-size:11px;border:1px solid var(--line);background:#fff;color:var(--mut);white-space:nowrap}
+.chip.doing{background:#fff4dc;border-color:#ecd49a;color:var(--amb)}.chip.sent,.chip.answered{background:#e8f1fb;border-color:#b9d2ee;color:#1f5a9a}.chip.done,.chip.validated,.chip.paid{background:#e6f3ea;border-color:#b6d9c1;color:var(--grn)}.chip.open{background:#fdeceb;border-color:#f1c2bd;color:var(--red)}
+.ph{margin-bottom:10px}.ph summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:6px 0}.ph summary::-webkit-details-marker{display:none}
+.ph .num{width:28px;height:28px;border-radius:50%;background:var(--dark);color:#e0bd6a;display:flex;align-items:center;justify-content:center;font-family:'Liberation Serif',serif;flex:none}
+.ph .nm{flex:1;font-weight:600}.ph .dt{color:var(--mut);font-size:12px}
+.ph ul{margin:6px 0 4px 38px;list-style:none}.ph li{display:flex;gap:8px;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;letter-spacing:1.5px;color:var(--mut);font-weight:500;text-transform:uppercase}
+textarea,input[type=text],input[type=date],input[type=url]{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.q{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;margin-bottom:10px}.q .tx{font-weight:600;margin-bottom:8px}
+.q .meta{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.rep{background:#f3ede2;border-left:3px solid var(--gold);padding:8px 10px;margin-top:8px;border-radius:4px;font-size:13px}
+.msg{padding:10px 12px;border-radius:10px;margin-bottom:8px;max-width:85%;white-space:pre-wrap}.msg.client{background:#fff;border:1px solid var(--line)}.msg.admin{background:#f3ede2;border:1px solid #e6d9bb;margin-left:auto}.msg small{display:block;color:var(--mut);font-size:11px;margin-bottom:2px}
+.wait{border-left:4px solid var(--red);background:#fff7f5}
+.login{max-width:420px;margin:12vh auto;padding:0 20px;text-align:center}.login .logo{margin:0 auto 14px;width:64px;height:64px;font-size:34px;color:#b8893a;border-color:#b8893a}
+.login input{text-align:center;letter-spacing:3px;margin:14px 0 10px;font-size:16px}
+.err{color:var(--red);min-height:20px;font-size:13px}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--dark);color:#f3ecdd;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}.toast.on{opacity:1}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+a{color:#8a5f12}.mut{color:var(--mut)}.small{font-size:12px}
+footer{text-align:center;color:var(--mut);font-size:11px;letter-spacing:1.5px;padding:24px}
+
+/* ---- DOAN identity ---- */
+:root{--honey:#e8962e;--honey2:#f2b756;--dark:#17110b}
+header{background:var(--dark) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234.64%22 height=%2260%22 viewBox=%220 0 34.64 60%22%3E%3Cg fill=%22none%22 stroke=%22rgba(232,150,46,.16)%22 stroke-width=%221%22%3E%3Cpolygon points=%2217.32,10.00 0.00,20.00 -17.32,10.00 -17.32,-10.00 0.00,-20.00 17.32,-10.00%22/%3E%3Cpolygon points=%2251.96,10.00 34.64,20.00 17.32,10.00 17.32,-10.00 34.64,-20.00 51.96,-10.00%22/%3E%3Cpolygon points=%2234.64,40.00 17.32,50.00 0.00,40.00 0.00,20.00 17.32,10.00 34.64,20.00%22/%3E%3Cpolygon points=%2217.32,70.00 0.00,80.00 -17.32,70.00 -17.32,50.00 0.00,40.00 17.32,50.00%22/%3E%3Cpolygon points=%2251.96,70.00 34.64,80.00 17.32,70.00 17.32,50.00 34.64,40.00 51.96,50.00%22/%3E%3C/g%3E%3C/svg%3E");background-size:34.64px 60px;border-bottom:3px solid var(--honey)}
+header .logo,.login .logo{width:auto;height:auto;border:0;border-radius:0;background:none}
+header .t b{font-family:'Liberation Serif',serif;font-size:21px;color:#fff}
+header .t b .ar{color:var(--honey2);margin-left:8px;font-size:18px}
+header .t small{color:var(--honey2)}
+.login{background:none}.hexbg{background:var(--dark) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234.64%22 height=%2260%22 viewBox=%220 0 34.64 60%22%3E%3Cg fill=%22none%22 stroke=%22rgba(232,150,46,.16)%22 stroke-width=%221%22%3E%3Cpolygon points=%2217.32,10.00 0.00,20.00 -17.32,10.00 -17.32,-10.00 0.00,-20.00 17.32,-10.00%22/%3E%3Cpolygon points=%2251.96,10.00 34.64,20.00 17.32,10.00 17.32,-10.00 34.64,-20.00 51.96,-10.00%22/%3E%3Cpolygon points=%2234.64,40.00 17.32,50.00 0.00,40.00 0.00,20.00 17.32,10.00 34.64,20.00%22/%3E%3Cpolygon points=%2217.32,70.00 0.00,80.00 -17.32,70.00 -17.32,50.00 0.00,40.00 17.32,50.00%22/%3E%3Cpolygon points=%2251.96,70.00 34.64,80.00 17.32,70.00 17.32,50.00 34.64,40.00 51.96,50.00%22/%3E%3C/g%3E%3C/svg%3E");background-size:34.64px 60px}
+body.lg{background:var(--dark) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234.64%22 height=%2260%22 viewBox=%220 0 34.64 60%22%3E%3Cg fill=%22none%22 stroke=%22rgba(232,150,46,.16)%22 stroke-width=%221%22%3E%3Cpolygon points=%2217.32,10.00 0.00,20.00 -17.32,10.00 -17.32,-10.00 0.00,-20.00 17.32,-10.00%22/%3E%3Cpolygon points=%2251.96,10.00 34.64,20.00 17.32,10.00 17.32,-10.00 34.64,-20.00 51.96,-10.00%22/%3E%3Cpolygon points=%2234.64,40.00 17.32,50.00 0.00,40.00 0.00,20.00 17.32,10.00 34.64,20.00%22/%3E%3Cpolygon points=%2217.32,70.00 0.00,80.00 -17.32,70.00 -17.32,50.00 0.00,40.00 17.32,50.00%22/%3E%3Cpolygon points=%2251.96,70.00 34.64,80.00 17.32,70.00 17.32,50.00 34.64,40.00 51.96,50.00%22/%3E%3C/g%3E%3C/svg%3E");background-size:34.64px 60px;color:#f3ecdd}
+body.lg .login .sub,body.lg footer{color:#bfae8a}body.lg .login h1{color:#fff}
+nav button.on{border-bottom-color:var(--honey)}
+.kpi .n{color:var(--ink)}.bar i{background:linear-gradient(90deg,var(--honey),var(--honey2))}
+button.g{background:var(--honey);border-color:var(--honey)}
+.sum{background:linear-gradient(180deg,#fffaf0,#fff6e2);border:1px solid #ecd49a}
+.sum .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;margin-top:10px}
+.sum .k{font-size:10px;letter-spacing:2px;color:#9a6a12;text-transform:uppercase}.sum .v{font-size:14px;white-space:pre-wrap}
+.sum textarea{min-height:46px}
+.info{border-left:4px solid var(--honey);background:#fff8ea}
+.keyh{display:flex;align-items:center;gap:10px}.keyh .chip{margin-left:auto}
+.login button.p{background:var(--honey);color:#17110b;border-color:var(--honey);font-weight:600}.gt{overflow-x:auto}.gt .in{min-width:780px}.gr{display:flex;align-items:center;margin:7px 0}.gr .lab{width:200px;flex:none;font-size:12.5px;padding-right:10px;line-height:1.3}
+.gr .track{position:relative;flex:1;height:32px;background:#f6efe0;border-radius:4px}.gr .gh{background:none;height:20px}.gh span{position:absolute;top:2px;font-size:10px;color:var(--mut);white-space:nowrap}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:#e6dcc6}.gb{position:absolute;top:7px;height:18px;background:#ecd9ae;border-radius:9px;overflow:hidden}.gb i{display:block;height:100%;background:var(--gold)}
+.dot{position:absolute;top:11px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #8e7e5e;margin-left:-5px;z-index:1}.dot.doing{border-color:var(--amb);background:#fff4dc}.dot.sent{border-color:#1f5a9a}.dot.done{background:var(--grn);border-color:var(--grn)}
+.gtd{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red);z-index:2}.dia{position:absolute;top:10px;width:11px;height:11px;background:#fff;border:2px solid var(--gold);transform:rotate(45deg);margin-left:-6px;z-index:1}.dia.paid{background:var(--grn);border-color:var(--grn)}
+.star{position:absolute;top:5px;margin-left:-9px;font-style:normal;font-size:20px;color:var(--gold);line-height:1;z-index:1}.pvb{background:#17110b;color:#f2b756;text-align:center;font-size:12.5px;padding:7px 12px;letter-spacing:.3px}
+.who button#pvt{margin-right:8px}
+
+/* ---- readability pass ---- */
+body{font-size:16px;line-height:1.55}
+main{max-width:1020px;padding:26px 22px}
+h1{font-size:34px}h2{font-size:24px;margin:30px 0 12px}
+nav{padding:8px 16px 0;gap:2px}nav button{font-size:16px;padding:13px 16px}
+.small{font-size:13.5px}.sub{font-size:16px}
+.chip{font-size:13px;padding:2px 11px}
+.hero{background:var(--dark);color:#f3ecdd;border-radius:16px;padding:26px 26px 22px;margin-bottom:16px;border:1px solid #3a2c18;border-left:6px solid var(--honey)}
+.hero .eyebrow{font-size:12px;letter-spacing:2.5px;color:var(--honey2);text-transform:uppercase}
+.hero .big{font-family:'Liberation Serif',Georgia,serif;font-size:30px;line-height:1.2;margin:6px 0 14px;color:#fff}
+.hero .bar{height:12px;background:#3a2c18}.hero .pc{display:flex;justify-content:space-between;font-size:14px;color:#d8cdb8;margin-top:6px}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.hero .facts div{border-top:1px solid #3a2c18;padding-top:10px}.hero .facts .k{font-size:11px;letter-spacing:2px;color:var(--honey2);text-transform:uppercase}.hero .facts .v{font-size:18px;color:#fff;margin-top:2px}.hero .facts .s{font-size:13.5px;color:#bfae8a}
+.todo3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.todo3 a.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.todo3 a.tile.need{border-color:var(--honey);background:#fff8ea}.todo3 a.tile.ok{background:#f1f8f3;border-color:#b6d9c1}
+.todo3 .n{font-family:'Liberation Serif',Georgia,serif;font-size:34px;line-height:1}.todo3 .t{font-weight:600;font-size:16.5px;margin:6px 0 2px}.todo3 .d{font-size:14px;color:var(--mut)}.todo3 .go{display:inline-block;margin-top:8px;font-weight:600;color:#8a5f12;font-size:14.5px}
+.ph .nm{font-size:16.5px}.ph li{font-size:14.5px;padding:7px 0}
+.ph.cur{border:2px solid var(--honey)}
+.q .tx{font-size:16.5px}textarea,input[type=text],input[type=date],input[type=url]{font-size:16px;padding:10px}
+@media(max-width:640px){h1{font-size:28px}.hero .big{font-size:25px}header .t small{font-size:9px}}
+</style></head><body><div id="app"></div><div class="toast" id="toast"></div>
+<script>
+const SB='https://dseeuxxfnqqyfxibhtzm.supabase.co',_K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzZWV1eHhmbnFxeWZ4aWJodHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2NzkzMDAsImV4cCI6MjEwOTI1NTMwMH0.-DHg3KiEh18BGvb7dCxcxDgN-hPaI2eMhUfyBqVRRik';
+let CODE='',S=null,TAB='project',busy=false,PV=false;try{PV=sessionStorage.getItem('npv')==='1'}catch(e){}
+const inPV=()=>!!(PV&&S&&S.role==='admin');
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={todo:'Planned',doing:'In progress',sent:'Awaiting your validation',done:'Validated'};
+const PST={todo:'Planned',sent:'Request sent',paid:'Received'};
+const QST={open:'To answer',answered:'Answered',validated:'Validated'};
+const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const fd=d=>{if(!d)return'';const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toISOString().slice(0,10);
+function toast(t,ms=1800){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms)}
+async function rpc(fn,args){if(inPV()&&fn!=='nay_cli_get')throw new Error('Preview mode is read-only');const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:_K,Authorization:'Bearer '+_K,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||('HTTP '+r.status))}const t=await r.text();const j=t?JSON.parse(t):null;if(j&&j.error){const M={locked:'Too many attempts. Please try again in 10 minutes.',short:'This code is too short.',same:'This code is already used. Choose another one.',denied:'Incorrect code.'};throw new Error(M[j.error]||j.error)}return j}
+const isA=()=>S&&S.role==='admin'&&!inPV();
+const IT=k=>S.items.filter(i=>i.kind===k);
+async function put(o){if(inPV())throw new Error('Preview mode is read-only');const i=S.items.findIndex(x=>x.id===o.id);if(i>=0)S.items[i]=o;else S.items.push(o);const{id,kind,updated_at,...d}=o;return rpc('nay_cli_put',{p_code:CODE,p_id:id,p_kind:kind,p_data:d})}
+const timers={};function save(o,ms=700){clearTimeout(timers[o.id]);timers[o.id]=setTimeout(async()=>{try{await put(o);toast('Saved ✓')}catch(e){toast('Not saved: '+e.message,3500)}},ms)}
+async function load(quiet){try{const d=await rpc('nay_cli_get',{p_code:CODE});S=d;if(isA()&&!IT('q').length)await seed();return true}catch(e){if(!quiet)throw e;return false}}
+/* ---------- seed (admin only) ---------- */
+const Q=[
+['conf','Names: “Khaliat Al Nahl” (main), “Beehive Bun”, “808”. Which one is the final brand name?',1],
+['conf','Launch offer: Khaliat Al Nahl in a variety of doughs, fillings and toppings, served at opening, before Ramadan.',1],
+['conf','Second stage: about 6 months after opening, possibly side items (coffee, cinnamon rolls, croissants).',1],
+['conf','Volumes: about 80 pieces at the start; target of 300 to 400 pieces during Ramadan. Per day?',1],
+['conf','Opening hours: 3 pm to 11 pm.',1],
+['conf','Opening date: “early January 2027” in the questionnaire; the agreement targets 28 January 2027, before Ramadan. Which date do you need, and why?',1],
+['conf','Premises: 124 m², secured, at the feasibility and design stage.',1],
+['plan','Does the 124 m² include both floors? Which areas count?'],['plan','Is there a lift or a goods hoist, or is one planned? (the store is upstairs)'],['plan','Is the first-floor store for dry storage only?'],['plan','Where will deliveries of goods and waste enter and leave?'],['plan','Can the front double-height area be used (display, glazing, mezzanine)? What does the landlord allow on the shopfront?'],['plan','Do you have the plans in CAD format? Which walls are structural?'],['plan','Existing utilities: water, drainage, electricity capacity, gas, extraction, air conditioning.'],['plan','Please add photos of the premises (front, inside, ceiling, floor, back area, utilities) in Documents or send them to me.'],
+['ops','Who are your target customers, and which areas of Riyadh must delivery reach?'],['ops','Channels: delivery apps, own app or website, phone and WhatsApp, walk-in take-away? Partners already contracted?'],['ops','Do customers enter the premises, or is it a window / pick-up point? Any seating?'],['ops','At what time does production start, for a 3 pm opening? Fresh baking all day, or part prepared in advance?'],['ops','Signature doughs, fillings and toppings you already have in mind.'],['ops','Products you do NOT want; halal and allergen requirements.'],['ops','Pre-orders and large orders (events, offices, gift boxes)?'],['ops','Recipes: to avoid duplicated work, please confirm that the launch menu and recipes are developed by NAYISSORIA ADVISORY under this agreement (Phase 3).'],['ops','Total investment budget range for opening (SAR), and what is already allocated (works, equipment, branding, working capital).'],['ops','Financing: own funds, partners, bank?'],['ops','Rent start date, and any penalty if opening is late.'],['ops','Who decides and validates on menu, layout and budget? Who in your absence?'],['ops','Team: who will manage the shop and the production, and when do you recruit?'],['ops','Suppliers, designers, architects or contractors you already work with.'],['ops','Please send the business plan.'],
+['brand','Does a logo, symbol or colour palette already exist (for example a hexagon / honeycomb)? Please send the files.'],['brand','What must be kept from the existing identity? What must change?'],['brand','Three words that describe the brand (warm, premium, modern, traditional, generous…).'],['brand','Feel wanted: local Saudi, international, modern artisan, family, premium?'],['brand','Languages on signage and packaging: Arabic, English, or both?'],['brand','Three brands or places whose look you love (images or links).'],['brand','Three brands or places whose look you dislike, and why.'],['brand','Colours you like and colours you avoid.'],['brand','Slogan or tagline: existing or to create?'],['brand','Cultural or religious sensitivities to respect in the visuals.'],['brand','To design: logo and brand guide, shopfront and exterior signage, interior signage and menu boards, printed menu and flyers, packaging, uniforms, delivery app visuals and social media, website or ordering page. Please tell us which are needed now, and which later.'],
+['acc','Single contact person for approvals (name and number).'],['acc','Contact of the landlord or building manager (for access and technical questions).'],['acc','Kick-off call (about 2 hours, on site or by video): your preferred days and times.'],['acc','Site visit in Riyadh (half a day): your preferred days and times, and who will be present.']];
+const SEC={conf:['Please confirm','What we understood from your questionnaire'],plan:['Premises','Your plan and the premises'],ops:['Operation','Operation, budget and team'],brand:['Visual identity','Logo and visual identity'],acc:['Access & kick-off','Access, site visit and kick-off']};
+async function seed(){toast('Preparing the space…',4000);const a=[];Q.forEach((q,i)=>a.push({id:'q'+String(i+1).padStart(3,'0'),kind:'q',sec:q[0],text:q[1],confirm:!!q[2],ans:'',st:'open',ord:i}));a.push({id:'u0001',kind:'upd',date:today(),text:'Welcome to your project space. Here you can follow each phase, see what we need from you, and ask any question at any time.'});for(const o of a)await put(o)}
+/* ---------- helpers ---------- */
+const pct=(done,tot)=>tot?Math.round(done*100/tot):0;
+const wd=d=>d.status==='done'?100:d.status==='sent'?90:d.status==='doing'?(Number(d.prog)||25):0;const avg=a=>a.length?Math.round(a.reduce((s,d)=>s+wd(d),0)/a.length):0;
+const isKey=q=>q.pri==='key';const waitQ=()=>IT('q').filter(q=>q.st==='open'&&isKey(q));
+const waitD=()=>S.dl.filter(d=>d.status==='sent');
+function chip(c,t){return '<span class="chip '+c+'">'+esc(t)+'</span>'}
+/* ---------- views ---------- */
+function vProject(){const dl=S.dl,done=dl.filter(d=>d.status==='done').length,wq=waitQ().length,wd=waitD().length,P=S.pay;
+ const nextDl=dl.filter(d=>d.status!=='done').sort((a,b)=>a.due>b.due?1:-1)[0];
+ const paid=P.filter(p=>p.status==='paid').reduce((s,p)=>s+Number(p.amount),0),tot=P.reduce((s,p)=>s+Number(p.amount),0);
+ let h='<h1>My project</h1><p class="sub">DOAN · Khaliat Al Nahl, Rabwa, Riyadh · Support Agreement NAY-KAN-2026-001</p>';
+ if(isA()&&!inPV()){const am=IT('msg').filter(m=>m.from==='admin').sort((x,y)=>(x.ts||'')>(y.ts||'')?1:-1).pop();if(am){const sn=IT('seen').find(x=>x.mid===am.id);h+='<div class="card '+(sn?'info':'wait')+'"><b>'+(sn?'✓ The client read your last message ('+esc(sn.ts||'')+')':'Your last message has not been read yet')+'</b><div class="small mut">'+esc(am.ts)+' · '+esc(String(am.text).slice(0,90))+'</div></div>'}}
+ const sm=IT('sum')[0]||{id:'sum1',kind:'sum'};const SF=[['concept','The concept'],['offer','Launch offer'],['premises','The premises'],['hours','Hours & volumes'],['opening','Target opening'],['next','Next step']];
+ const cur=S.ph.find(p=>{const D=dl.filter(d=>d.phase===p.id);return D.length&&D.some(d=>d.status!=='done')})||S.ph[S.ph.length-1];
+ const nPay=P.find(p=>p.status!=='paid');const started=P.length&&P[0].status==='paid';
+ h+='<div class="hero"><div class="eyebrow">Where your project stands</div><div class="big">'+(started?(cur?'Phase '+esc(cur.num)+' · '+esc(cur.title_en):'All phases complete'):'Ready to start: waiting for the first payment')+'</div><div class="bar"><i style="width:'+avg(dl)+'%"></i></div><div class="pc"><span>'+avg(dl)+'% of the project completed</span><span>'+done+' of '+dl.length+' deliverables validated</span></div><div class="facts"><div><div class="k">Next deliverable</div><div class="v">'+(nextDl?esc(fd(nextDl.due)):'—')+'</div><div class="s">'+(nextDl?esc(nextDl.title_en):'')+'</div></div><div><div class="k">Target opening</div><div class="v">28 Jan 2027</div><div class="s">Before Ramadan</div></div><div><div class="k">Paid so far</div><div class="v">'+fmt(paid)+' / '+fmt(tot)+' SAR</div><div class="s">'+(nPay?'Next: '+esc(nPay.title_en):'All received')+'</div></div></div></div>';
+ h+='<h2 style="margin-top:8px">What we need from you</h2><div class="todo3">'
+  +'<a class="tile '+(wq?'need':'ok')+'" href="#" data-tab="todo"><div class="n">'+(wq||'✓')+'</div><div class="t">'+(wq?'Key question'+(wq>1?'s':'')+' to answer':'Key questions answered')+'</div><div class="d">'+(wq?'They unlock the site visit and the first deliverables.':'Thank you. Nothing is blocking us.')+'</div>'+(wq?'<span class="go">Answer now →</span>':'')+'</a>'
+  +'<a class="tile '+(wd?'need':'ok')+'" href="#" data-tab="docs"><div class="n">'+(wd||'✓')+'</div><div class="t">'+(wd?'Deliverable'+(wd>1?'s':'')+' to validate':'Nothing to validate')+'</div><div class="d">'+(wd?'Please review and tell us if it is approved.':'We will tell you when the next one is ready.')+'</div>'+(wd?'<span class="go">Open documents →</span>':'')+'</a>'
+  +(!started?'<a class="tile need" href="#" data-tab="docs"><div class="n">1</div><div class="t">First payment</div><div class="d">Payment Request No. 1 (27,375 SAR). The schedule starts from the date it is received.</div><span class="go">See the request →</span></a>':'<a class="tile ok" href="#" data-tab="msgs"><div class="n">?</div><div class="t">A question?</div><div class="d">Write to us at any time, we answer your questions here.</div><span class="go">Ask a question →</span></a>')
+  +'</div>';
+ h+='<h2>Your project at a glance</h2><div class="card sum"><div class="gr">'+SF.map(f=>'<div><div class="k">'+f[1]+'</div>'+(isA()?'<textarea data-sum="'+f[0]+'">'+esc(sm[f[0]]||'')+'</textarea>':'<div class="v">'+esc(sm[f[0]]||'—')+'</div>')+'</div>').join('')+'</div></div>';
+ const U=IT('upd').sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
+ const UF=u=>'<div class="card"><div class="small mut">'+esc(fd(u.date))+(isA()?' · <a href="#" data-del="'+u.id+'">delete</a>':'')+'</div>'+esc(u.text)+'</div>';
+ h+='<h2>Latest updates</h2>'+(U.length?U.slice(0,3).map(UF).join('')+(U.length>3?'<details><summary class="small" style="cursor:pointer;padding:6px 0">Earlier updates ('+(U.length-3)+')</summary>'+U.slice(3).map(UF).join('')+'</details>':''):'<p class="mut">No update yet.</p>');
+ if(isA())h+='<div class="card"><div class="row"><input type="text" id="newUpd" placeholder="Write an update for the client…" style="flex:1"><button class="g" data-act="addUpd">Publish</button></div></div>';
+ h+='<h2>The 7 phases</h2>';
+ S.ph.forEach(p=>{const D=dl.filter(d=>d.phase===p.id),dn=D.filter(d=>d.status==='done').length,st=D.length&&dn===D.length?'done':(D.some(d=>d.status!=='todo')?'doing':'todo');
+  h+='<details class="card ph'+(p.id===(cur&&cur.id)?' cur':'')+'"'+(p.id===(cur&&cur.id)?' open':'')+'><summary><div class="num">'+esc(p.num)+'</div><div class="nm">'+esc(p.title_en)+'</div><div class="dt">'+esc(fd(p.start))+' → '+esc(fd(p.end))+'</div>'+chip(st,st==='done'?'Complete':st==='doing'?'In progress':'Planned')+'</summary><div class="bar" style="margin:6px 0"><i style="width:'+avg(D)+'%"></i></div><ul>'+D.map(d=>'<li><span>'+esc(d.ref)+' · '+esc(d.title_en)+' <span class="mut small">· due '+esc(fd(d.due))+'</span></span>'+chip(d.status,ST[d.status]||d.status)+'</li>').join('')+'</ul></details>'});
+ h+='<h2>Payments</h2><div class="card" style="overflow-x:auto"><table><tr><th>Milestone</th><th>Amount (SAR)</th><th>Planned</th><th>Status</th></tr>'+P.map(p=>'<tr><td>'+esc(p.title_en)+'</td><td>'+fmt(p.amount)+'</td><td>'+esc(fd(p.planned))+'</td><td>'+chip(p.status==='paid'?'paid':p.status==='sent'?'sent':'todo',PST[p.status]||p.status)+'</td></tr>').join('')+'</table></div>';
+ return h}
+function vQ(q){const lock=q.st==='validated'&&!isA();
+ return '<div class="q" id="'+q.id+'"><div class="tx">'+esc(q.text)+'</div>'+(q.confirm&&!lock?'<div class="row" style="margin-bottom:6px"><button data-ok="'+q.id+'">✓ OK, correct</button><span class="small mut">or write the correction below</span></div>':'')+'<textarea data-q="'+q.id+'" '+(lock?'disabled':'')+' placeholder="Your answer…">'+esc(q.ans)+'</textarea><div class="meta">'+chip(q.st,QST[q.st]||q.st)+(q.ats?'<span>last saved '+esc(q.ats)+'</span>':'')+(isA()?'<span class="sp"></span><button data-pri="'+q.id+'">'+(isKey(q)?'Make later':'Make key')+'</button><button data-val="'+q.id+'">'+(q.st==='validated'?'Reopen':'Validate')+'</button><button data-del="'+q.id+'">✕</button>':'')+'</div>'+(isA()?'<textarea data-rep="'+q.id+'" placeholder="Your reply to the client (visible to them)…" style="margin-top:6px;min-height:44px">'+esc(q.rep||'')+'</textarea>':(q.rep?'<div class="rep"><b>NAYISSORIA:</b> '+esc(q.rep)+'</div>':''))+'</div>'}
+function vTodo(){const Qs=IT('q').sort((a,b)=>a.ord-b.ord),K=Qs.filter(isKey),Lr=Qs.filter(q=>!isKey(q)),ko=K.filter(q=>q.st==='open').length,lo=Lr.filter(q=>q.st==='open').length,done=Qs.length-Qs.filter(q=>q.st==='open').length;
+ const grp=L=>Object.keys(SEC).map(k=>{const X=L.filter(q=>q.sec===k);return X.length?'<h3 class="mut small" style="letter-spacing:2px;text-transform:uppercase;margin:14px 0 6px">'+esc(SEC[k][1])+'</h3>'+X.map(vQ).join(''):''}).join('');
+ let h='<h1>To complete</h1><p class="sub">Answers save automatically and I see them as soon as you type. “To decide” is a valid answer.</p><div class="bar" style="margin-bottom:6px"><i style="width:'+pct(done,Qs.length)+'%"></i></div><p class="small mut">'+done+' of '+Qs.length+' answered</p>';
+ h+='<h2>Key questions · to start Phase 1</h2><p class="small mut" style="margin-bottom:6px">'+(ko?ko+' left. These unlock the site visit and the first deliverables.':'All answered, thank you.')+'</p>'+grp(K);
+ h+='<details'+(isA()?' open':'')+' style="margin-top:18px"><summary class="serif" style="font-size:19px;cursor:pointer;padding:6px 0;border-bottom:1px solid var(--ink)">Can follow in the next days <span class="mut small">('+lo+' to answer)</span></summary>'+grp(Lr)+'</details>';
+ if(isA())h+='<div class="card" style="margin-top:14px"><div class="row"><select id="nqSec">'+Object.keys(SEC).map(k=>'<option value="'+k+'">'+esc(SEC[k][0])+'</option>').join('')+'</select><input type="text" id="nqTxt" placeholder="New question…" style="flex:1"><button class="g" data-act="addQ">Add</button></div></div>';
+ return h}
+function vCode(){const box=(t,title,hint)=>'<div class="card"><b>'+title+'</b><div class="small mut" style="margin:4px 0 8px">'+hint+'</div><div class="row"><input type="text" id="nc_'+t+'" placeholder="New code" autocomplete="off" style="flex:1;min-width:160px"><input type="text" id="nc2_'+t+'" placeholder="Repeat the new code" autocomplete="off" style="flex:1;min-width:160px"><button class="p" data-act="chg" data-t="'+t+'">Change</button></div></div>';
+ let h='<h1>My access code</h1><p class="sub">'+(isA()?'Change your own code, or the client code.':'The code you received is provisional. Choose your own code: it replaces the old one immediately.')+'</p>';
+ if(isA())h+=box('admin','Your administrator code','At least 6 letters or digits. Spaces, dashes and capitals are ignored. It must differ from the client code.')+box('client','Client code','At least 8 letters or digits. The client can also change it from their own “My code” tab. If they forget it, set a new one here.');
+ else h+=box('client','Choose your own code','At least 8 letters or digits. Spaces, dashes and capitals are ignored. Keep it private: it gives access to your project space.');
+ return h}
+function vDocs(){const D=IT('doc');let h='<h1>Documents</h1><p class="sub">Contract, deliverables and files shared with you.</p>';
+ h+=D.length?D.map(d=>'<div class="card row"><div class="sp"><b>'+esc(d.title)+'</b><div class="small mut">'+esc(d.note||'')+'</div></div><a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">Open ↗</a>'+(isA()?'<button data-del="'+d.id+'">✕</button>':'')+'</div>').join(''):'<p class="mut">No document yet.</p>';
+ if(isA())h+='<div class="card"><div class="row"><input type="text" id="ndT" placeholder="Title" style="flex:1"><input type="url" id="ndU" placeholder="https://…" style="flex:2"><input type="text" id="ndN" placeholder="Note" style="flex:1"><button class="g" data-act="addDoc">Add</button></div></div>';
+ const F=IT('file').sort((a,b)=>(a.ts||'')<(b.ts||'')?1:-1);
+ h+='<h2 style="margin-top:22px">'+(isA()?'Files received from the client':'Send us your files')+'</h2>';
+ h+='<div class="card"><div class="small mut" style="margin-bottom:8px">Business plan, logo files, photos of the premises, plans (PDF, CAD, images, Word, Excel, ZIP). Up to 25 MB per file. You can select several files at once.</div><div class="row"><input type="file" id="upf" multiple style="flex:1"><button class="g" data-act="upl">Upload</button></div><div class="small mut" id="upst" style="margin-top:6px"></div></div>';
+ h+=F.length?F.map(d=>'<div class="card row"><div class="sp"><b>'+esc(d.name)+'</b><div class="small mut">'+(d.size?(Math.round(d.size/1024)+' KB · '):'')+esc(d.ts||'')+'</div></div><a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">Open ↗</a>'+(isA()?'<button data-del="'+d.id+'">✕</button>':'')+'</div>').join(''):'<p class="mut">No file sent yet.</p>';
+ return h}
+function markSeen(){if(isA()||inPV())return;const now=new Date().toLocaleString('sv-SE',{timeZone:'Asia/Riyadh'}).slice(0,16);IT('msg').filter(m=>m.from==='admin'&&!IT('seen').some(x=>x.mid===m.id)).forEach(m=>{put({id:'seen_'+m.id,kind:'seen',mid:m.id,ts:now}).catch(()=>{})})}
+function vMsg(){const M=IT('msg').sort((a,b)=>(a.ts||'')>(b.ts||'')?1:-1);const SEEN=id=>IT('seen').find(x=>x.mid===id);markSeen();let h='<h1>Questions & messages</h1><p class="sub">Ask me anything about the project, at any time. I answer here.</p>';
+ h+=M.length?M.map(m=>'<div class="msg '+(m.from==='admin'?'admin':'client')+'"><small>'+(m.from==='admin'?'NAYISSORIA':'Client')+' · '+esc(m.ts)+(isA()&&m.from==='admin'&&!inPV()?(SEEN(m.id)?' · <span style="color:#3a7d44">✓ Seen by client '+esc(SEEN(m.id).ts||'')+'</span>':' · <span style="color:#b8741a">not seen yet</span>'):'')+(isA()?' · <a href="#" data-del="'+m.id+'">delete</a>':'')+'</small>'+esc(m.text)+'</div>').join(''):'<p class="mut">No message yet.</p>';
+ h+='<div class="card" style="margin-top:12px"><textarea id="newMsg" placeholder="'+(isA()?'Reply to the client…':'Write your question…')+'"></textarea><div class="row" style="margin-top:8px"><span class="sp"></span><button class="p" data-act="send">Send</button></div></div>';return h}
+function vGantt(){const ph=S.ph.slice(),dl=S.dl,P=S.pay;
+ if(!ph.length)return '<h1>Timeline</h1><p class="sub">No phase yet.</p>';
+ const D0=x=>new Date(x+'T00:00:00').getTime(),DAY=864e5;
+ const st=Math.min(...ph.map(p=>D0(p.start))),en=Math.max(...ph.map(p=>D0(p.end))),span=Math.round((en-st)/DAY)+1,u=100/span;
+ const pos=d=>Math.max(0,Math.min(100-u,((D0(d)-st)/DAY)*u));
+ const wk=[];for(let t=st;t<=en;t+=7*DAY)wk.push(t);
+ const lines=wk.map(t=>'<i class="gl" style="left:'+(((t-st)/DAY)*u)+'%"></i>').join('');
+ const td=today(),tl=(D0(td)>=st&&D0(td)<=en)?'<i class="gtd" title="Today" style="left:'+pos(td)+'%"></i>':'';
+ let h='<h1>Timeline</h1><p class="sub">Phases, deliverables and payments, week by week. The red line is today.</p><div class="card gt"><div class="in">';
+ h+='<div class="gr"><div class="lab"></div><div class="track gh">'+wk.map(t=>'<span style="left:'+(((t-st)/DAY)*u)+'%">'+new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</span>').join('')+'</div></div>';
+ ph.forEach(p=>{const D=dl.filter(d=>d.phase===p.id),l=pos(p.start),w=Math.max(u,pos(p.end)+u-l);
+  h+='<div class="gr"><div class="lab"><b>'+esc(p.num)+'</b> '+esc(p.title_en)+'<div class="small mut">'+avg(D)+'%</div></div><div class="track">'+lines+'<i class="gb" style="left:'+l+'%;width:'+w+'%"><i style="width:'+avg(D)+'%"></i></i>'+D.map(d=>'<i class="dot '+d.status+'" title="'+esc(d.ref+' · '+d.title_en+' · due '+fd(d.due))+'" style="left:'+(pos(d.due)+u/2)+'%"></i>').join('')+tl+'</div></div>'});
+ h+='<div class="gr"><div class="lab"><b>◆</b> Payments</div><div class="track">'+lines+P.map(p=>'<i class="dia'+(p.status==='paid'?' paid':'')+'" title="'+esc(p.title_en+' · '+fmt(p.amount)+' SAR · '+fd(p.planned))+'" style="left:'+(pos(p.planned)+u/2)+'%"></i>').join('')+tl+'</div></div>';
+ h+='<div class="gr"><div class="lab"><b>★</b> Target opening</div><div class="track">'+lines+'<i class="star" title="Target opening" style="left:'+(100-u/2)+'%">★</i>'+tl+'</div></div>';
+ h+='</div><div class="small mut" style="margin-top:10px">○ planned · <span style="color:var(--amb)">○</span> in progress · <span style="color:var(--grn)">●</span> validated · ◆ payment · bar fill = progress</div></div>';
+ return h}
+function render(){const a=$('#app');document.body.classList.toggle('lg',!S);const LHEX='<svg width="72" height="72" viewBox="0 0 58 58"><g fill="none" stroke="#e8962e" stroke-width="2.4" stroke-linejoin="round"><polygon points="20,20 28.66,25 28.66,35 20,40 11.34,35 11.34,25"/><polygon points="37.32,20 45.98,25 45.98,35 37.32,40 28.66,35 28.66,25"/><polygon points="28.66,35 37.32,40 37.32,50 28.66,55 20,50 20,40"/></g></svg>';if(!S){a.innerHTML='<div class="login"><div class="logo">'+LHEX+'</div><h1>Project space</h1><p class="sub">DOAN · Khaliat Al Nahl · خلية النحل</p><input type="text" id="code" placeholder="ACCESS CODE" autocomplete="off" autocapitalize="characters"><div class="err" id="err"></div><button class="p" id="go" style="width:100%">Enter</button><footer>NAYISSORIA ADVISORY</footer></div>';const go=async()=>{CODE=$('#code').value.trim();$('#err').textContent='';try{await load();localStorage.setItem('ncc',CODE);render()}catch(e){S=null;$('#err').textContent=/Too many/.test(e.message)?e.message:'Incorrect code.'}};$('#go').onclick=go;$('#code').onkeydown=e=>{if(e.key==='Enter')go()};return}
+ const wq=waitQ().length;const HEX='<svg width="46" height="46" viewBox="0 0 58 58"><g fill="none" stroke="#e8962e" stroke-width="2.4" stroke-linejoin="round"><polygon points="20,20 28.66,25 28.66,35 20,40 11.34,35 11.34,25"/><polygon points="37.32,20 45.98,25 45.98,35 37.32,40 28.66,35 28.66,25"/><polygon points="28.66,35 37.32,40 37.32,50 28.66,55 20,50 20,40"/></g></svg>';const T=[['project','My project'],['gantt','Timeline'],['todo','To complete'+(wq?'<span class="bd">'+wq+'</span>':'')],['docs','Documents'],['msgs','Questions'],['code','My code']];
+ const keep=document.activeElement&&document.activeElement.dataset&&(document.activeElement.dataset.q||document.activeElement.dataset.rep);
+ a.innerHTML='<header><div class="logo">'+HEX+'</div><div class="t"><b>DOAN <span class="ar" dir="rtl">خلية النحل</span></b><small>KHALIAT AL NAHL · PROJECT SPACE · NAYISSORIA ADVISORY</small></div><div class="who">'+(S.role==='admin'?(inPV()?'Client view (preview)':'Consultant view')+'<button id="pvt">'+(inPV()?'Back to consultant view':'View as client')+'</button>':'Client view')+'<button id="out">Log out</button></div></header><nav>'+T.map(t=>'<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?'on':'')+'">'+t[1]+'</button>').join('')+'</nav>'+(inPV()?'<div class="pvb">You are seeing exactly what the client sees. Read-only, refreshed every 20 seconds.</div>':'')+'<main>'+({project:vProject,gantt:vGantt,todo:vTodo,docs:vDocs,msgs:vMsg,code:vCode}[TAB])()+'</main><footer>NAYISSORIA ADVISORY · CONFIDENTIAL</footer>';
+ $('#out').onclick=()=>{localStorage.removeItem('ncc');try{sessionStorage.removeItem('npv')}catch(e){}PV=false;S=null;CODE='';render()};const pt=$('#pvt');if(pt)pt.onclick=()=>{PV=!PV;try{sessionStorage.setItem('npv',PV?'1':'')}catch(e){}if(TAB==='code')TAB='project';render()}}
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-ok],[data-val],[data-pri],[data-del],[data-act]');if(!t||!S)return;
+ if(t.dataset.tab){e.preventDefault();TAB=t.dataset.tab;render();return}
+ try{
+ if(t.dataset.ok){const q=IT('q').find(x=>x.id===t.dataset.ok);q.ans='OK ✓';q.st='answered';await put(q);await load(true);render();toast('Saved ✓')}
+ else if(t.dataset.pri){const q=IT('q').find(x=>x.id===t.dataset.pri);q.pri=isKey(q)?'':'key';await put(q);render()}
+ else if(t.dataset.val){const q=IT('q').find(x=>x.id===t.dataset.val);q.st=q.st==='validated'?(q.ans?'answered':'open'):'validated';await put(q);render()}
+ else if(t.dataset.del){e.preventDefault();if(!confirm('Delete?'))return;await rpc('nay_cli_del',{p_code:CODE,p_id:t.dataset.del});S.items=S.items.filter(x=>x.id!==t.dataset.del);render()}
+ else if(t.dataset.act==='addQ'){const x=$('#nqTxt').value.trim();if(!x)return;const n=IT('q').length;await put({id:uid('q'),kind:'q',sec:$('#nqSec').value,text:x,confirm:false,ans:'',st:'open',ord:n+1000});render()}
+ else if(t.dataset.act==='addUpd'){const x=$('#newUpd').value.trim();if(!x)return;await put({id:uid('u'),kind:'upd',date:today(),text:x});render()}
+
+ else if(t.dataset.act==='upl'){const inp=$('#upf');const fs=[...(inp&&inp.files||[])];if(!fs.length)return toast('Choose at least one file',2500);if(inPV())return toast('Preview mode is read-only',2500);const st=$('#upst');let ok=0;for(const f of fs){if(f.size>26214400){toast(f.name+' is over 25 MB',3500);continue}st.textContent='Uploading '+f.name+'…';const nm=f.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-90)||'file';const path='u/'+uid('')+'/'+nm;const r=await fetch(SB+'/storage/v1/object/nay-cli-up/'+path,{method:'POST',headers:{apikey:_K,Authorization:'Bearer '+_K,'x-upsert':'false','Content-Type':f.type||'application/octet-stream'},body:f});if(!r.ok){toast('Upload failed: '+f.name,4000);continue}await put({id:uid('f'),kind:'file',name:f.name,url:SB+'/storage/v1/object/public/nay-cli-up/'+path,size:f.size,from:isA()?'admin':'client',ts:new Date().toLocaleString('sv-SE',{timeZone:'Asia/Riyadh'}).slice(0,16)});ok++}st.textContent='';await load(true);render();if(ok)toast(ok+' file'+(ok>1?'s':'')+' uploaded ✓',2500)} else if(t.dataset.act==='addDoc'){const ti=$('#ndT').value.trim(),u=$('#ndU').value.trim();if(!ti||!/^https?:\/\//.test(u))return toast('Title and a valid link are needed',2500);await put({id:uid('d'),kind:'doc',title:ti,url:u,note:$('#ndN').value.trim()});render()}
+ else if(t.dataset.act==='chg'){const tg=t.dataset.t,a=$('#nc_'+tg).value.trim(),b=$('#nc2_'+tg).value.trim();if(!a)return;if(a.replace(/[^A-Za-z0-9]/g,'').toUpperCase()!==b.replace(/[^A-Za-z0-9]/g,'').toUpperCase())return toast('The two codes are not the same',3000);await rpc('nay_cli_setcode',{p_code:CODE,p_target:tg,p_new:a});if((isA()&&tg==='admin')||(!isA()&&tg==='client')){CODE=a;localStorage.setItem('ncc',CODE)}$('#nc_'+tg).value='';$('#nc2_'+tg).value='';toast('Code changed ✓',3000)}
+ else if(t.dataset.act==='send'){const x=$('#newMsg').value.trim();if(!x)return;const id=uid('m');await put({id:id,kind:'msg',from:isA()?'admin':'client',text:x,ts:new Date().toLocaleString('sv-SE',{timeZone:'Asia/Riyadh'}).slice(0,16)});await load(true);render();toast('Sent ✓')}
+ }catch(err){toast('Error: '+err.message,3500)}});
+document.addEventListener('input',e=>{const el=e.target;if(!S)return;
+ if(el.dataset.q){const q=IT('q').find(x=>x.id===el.dataset.q);q.ans=el.value;q.st=q.ans.trim()?(q.st==='validated'?'validated':'answered'):'open';save(q)}
+ else if(el.dataset.sum){let o=IT('sum')[0];if(!o){o={id:'sum1',kind:'sum'};S.items.push(o)}o[el.dataset.sum]=el.value;save(o)}
+ else if(el.dataset.rep){const q=IT('q').find(x=>x.id===el.dataset.rep);q.rep=el.value;save(q)}});
+/* ---------- boot + live refresh ---------- */
+(async()=>{CODE=localStorage.getItem('ncc')||'';if(CODE&&await load(true)){render()}else{S=null;render()}})();
+setInterval(async()=>{if(!S||document.hidden)return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT'))return;if(await load(true))render()},20000);
+</script></body></html>
