@@ -64,12 +64,13 @@ input.i{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px;font:14px
 .sv .sa svg g{stroke:#8a5a2b}.sv .x{margin-left:auto;font-size:20px;cursor:pointer}
 .sv .sb{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 26px;text-align:left}.sv h3{font:600 26px Georgia,serif;margin:0 0 6px}.sv p{margin:4px 0;font-size:14px}
 .sv button{margin-top:12px;border:0;border-radius:22px;padding:10px 20px;background:#fff;color:#111;font:600 14px system-ui;cursor:pointer}
+.ap2{display:flex;flex-wrap:wrap;gap:6px;padding:4px 2px 8px}.ap2 span{background:#f3ead9;color:#2a1f14;border-radius:16px;padding:4px 10px;font:600 12px system-ui}
 </style></head><body><div class="w"><div>
 <span class="tag">DEMO · private · nothing is sent or saved</span><h1>DOAN · Instagram, what is possible</h1>
-<p class="sub">A fake but working Instagram page, to show what the shop could do online: a logo and profile in the colours of the chosen identity, real product videos (oven, finished tray, packaging, delivery), stories, a delivery-platform card and a Ramadan pre-order of honeycomb trays. Everything you tap is simulated.</p>
+<p class="sub">A fake but working Instagram page, to show what the shop could do online: a logo and profile in the colours of the chosen identity, real product videos (oven, finished tray, packaging, delivery), stories, the delivery apps and a Ramadan pre-order of honeycomb trays. Everything you tap is simulated.</p>
 <div class="sw" id="sw"></div>
 <ul class="list"><li>Tap the <b>stories</b> (Menu, Ramadan, Delivery).</li><li>Tap a <b>post</b>: the videos play, you can like them.</li><li>Tap <b>Pre-order Ramadan</b> to place a simulated order.</li></ul>
-<p class="mut" style="color:#a99a78">Account names, counters, dates, prices and delivery-platform figures are examples. The videos are AI-generated illustrations of the product, not real footage of the shop. No account exists and no order is taken.</p></div>
+<p class="mut" style="color:#a99a78">Account names, counters, dates, prices and delivery-platform figures are examples. The videos and photos are AI-generated illustrations of the product, not real footage of the shop. No account exists and no order is taken.</p></div>
 <div class="phone" id="ph"><div class="scr" id="scr"></div><div class="nav"><span>⌂</span><span>⌕</span><span>＋</span><span>▶</span><span>☺</span></div><div class="ov" id="ov"></div></div></div>
 <script>
 const A='../identity-facade/assets/',M='media/';
@@ -94,14 +95,14 @@ function posts(){const x=v();
  {t:'vid',src:'tray',cap:'Pull one, share it. 9 fillings, sweet and savoury.'},
  {t:'logo',cap:'Our new identity: خلية النحل, the honeycomb.'},
  {t:'vid',src:'pack',cap:'Ready to gift: the Ramadan box.'},
- {t:'txt',h:'Ramadan boxes<br>pre-order opens',cap:'Ramadan boxes: tray of 26 honeycomb balls, pick your filling. Pre-order from the link in bio.'},
+ {t:'ph',imgs:['ramadan1','ramadan2'],cta:1,cap:'Ramadan boxes: tray of 26 honeycomb balls, pick your filling. Pre-order is open, link in bio.'},
  {t:'vid',src:'rider',cap:'Delivered to your door, still warm. On The Chefz, HungerStation, Jahez and more.'},
- {t:'chz',cap:'Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou and Mrsool. (Example: listings to be confirmed.)'}]}
+ {t:'ph',imgs:['order1','order2'],apps:1,cap:'Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou and Mrsool. (Example: listings to be confirmed.)'}]}
 function tile(p,i){const x=v();
  if(p.t=='vid')return `<div class="v" onclick="post(${i})"><img src="${M+p.src}.jpg"></div>`;
  if(p.t=='img')return `<div class="${p.z?'z':''}" onclick="post(${i})"><img src="${A+p.imgs[0][0]}"></div>`;
  if(p.t=='logo')return `<div class="lg" onclick="post(${i})">${hex(x.c,70)}</div>`;
- if(p.t=='chz')return `<div class="t" style="font-size:12px" onclick="post(${i})">On all the<br>delivery apps</div>`;
+ if(p.t=='ph')return `<div onclick="post(${i})"><img src="${M+p.imgs[0]}.jpg"></div>`;
  return `<div class="t" onclick="post(${i})">${p.h}</div>`}
 function render(){theme();sw();const x=v();const P=posts();const me=prof==1;
 $('scr').innerHTML=`<div class="top"><span>‹</span><b>${me?'chef.abdelhafid':'doan.khaliat'}</b><span>⋯</span></div>
@@ -121,16 +122,17 @@ function drawPost(){const p=posts()[pi],x=v();let m;
  if(p.t=='vid')m=`<div class="car"><video src="${M+p.src}.mp4" poster="${M+p.src}.jpg" autoplay loop muted playsinline controls></video></div>`;
  else if(p.t=='img'){m=`<div class="car"><div class="zw ${p.imgs[0][1]?'z':''}"><img src="${A+p.imgs[0][0]}"></div></div>`;if(p.imgs.length>1)m=`<div class="car"><div class="zw ${p.imgs[0][1]?'z':''}"><img id="pim" src="${A+p.imgs[0][0]}" onclick="swp()"></div></div><div class="mut" style="text-align:center;padding:6px">Tap the picture to swipe</div>`}
  else if(p.t=='logo')m=`<div class="logoPost">${hex(x.c,120)}<b>DOAN</b><span>خلية النحل</span><small>KHALIAT AL NAHL</small></div>`;
- else if(p.t=='chz')m=chzCard();
+ else if(p.t=='ph'){m=`<div class="car"><div class="zw"><img id="pim" src="${M+p.imgs[0]}.jpg" onclick="swp2()"></div></div><div class="mut" style="text-align:center;padding:6px">Tap the picture to swipe</div>${p.apps?`<div class="ap2">${APPS.map(a=>`<span>${a}</span>`).join('')}</div>`:''}`}
  else m=`<div class="story" style="aspect-ratio:3/4;height:auto">${p.h}</div>`;
  const k=x.n+prof+pi;
- ov('Posts',`${m}<div class="act"><span onclick="liked['${k}']=!liked['${k}'];drawPost()">${liked[k]?'❤️':'🤍'}</span><span>💬</span><span>✈</span></div><div style="font-size:13px"><b>${prof?'chef.abdelhafid':'doan.khaliat'}</b> ${p.cap}<br><span class="mut">${liked[k]?'You and 87 others':'87 likes'}</span></div>${p.t=='txt'&&!prof?'<button class="cta" onclick="pre()">Pre-order Ramadan</button>':''}`)}
-let sj=0;function swp(){const p=posts()[pi];sj=(sj+1)%p.imgs.length;const e=$('pim');e.src=A+p.imgs[sj][0];e.parentNode.className='zw '+(p.imgs[sj][1]?'z':'')}
+ ov('Posts',`${m}<div class="act"><span onclick="liked['${k}']=!liked['${k}'];drawPost()">${liked[k]?'❤️':'🤍'}</span><span>💬</span><span>✈</span></div><div style="font-size:13px"><b>${prof?'chef.abdelhafid':'doan.khaliat'}</b> ${p.cap}<br><span class="mut">${liked[k]?'You and 87 others':'87 likes'}</span></div>${(p.t=='txt'||p.cta)&&!prof?'<button class="cta" onclick="pre()">Pre-order Ramadan</button>':''}`)}
+let sj=0;function swp2(){const p=posts()[pi];sj=(sj+1)%p.imgs.length;$('pim').src=M+p.imgs[sj]+'.jpg'}
+function swp(){const p=posts()[pi];sj=(sj+1)%p.imgs.length;const e=$('pim');e.src=A+p.imgs[sj][0];e.parentNode.className='zw '+(p.imgs[sj][1]?'z':'')}
 function story(i){const S=[['Menu','Honeycomb cakes in trays of 26 balls.','9 fillings, sweet and savoury: cream cheese & honey, dates & tahini, chocolate-hazelnut, zaatar, labneh and more.','See the Ramadan boxes','pre()'],
 ['Ramadan','Made to be shared at iftar.','Pre-order your tray for the week you want. Pick-up in Rabwa or delivery in Riyadh.','Pre-order now','pre()'],
 ['Pre-order','How it works','1. Choose your fillings  2. Pick the day  3. Pick-up or delivery. You pay on pick-up or at confirmation.','Start','pre()'],
 ['Visit','Rabwa, Riyadh','Pick-up window, open every day. Opening soon. Message us for group and corporate orders.','Pre-order','pre()'],
-['Delivery','On the delivery apps','Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou, Mrsool... Example of what is possible, listings to be confirmed.','See the card','post(prof?5:7)']][i];
+['Delivery','On the delivery apps','Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou, Mrsool... Example of what is possible, listings to be confirmed.','See the post','post(prof?5:7)']][i];
  const BG=['tray','pack','pack','tray','rider'][i];
  $('ov').innerHTML=`<div class="sv"><video src="${M+BG}.mp4" poster="${M+BG}.jpg" autoplay loop muted playsinline></video><div class="shade"></div><div class="bar"><i></i></div><div class="sh"><span class="sa">${hex('#fff',22)}</span><b>doan.khaliat</b><span class="x" onclick="closeOv()">✕</span></div><div class="sb"><h3>${S[0]}</h3><p><b>${S[1]}</b></p><p>${S[2]}</p><button onclick="${S[4]}">${S[3]}</button></div></div>`;$('ov').classList.add('show')}
 function total(){return Object.values(O.q||{}).reduce((a,b)=>a+b,0)}
