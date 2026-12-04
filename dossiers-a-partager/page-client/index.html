@@ -162,7 +162,7 @@ nav{position:relative;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 </style></head><body><div id="app"></div><div class="toast" id="toast"></div>
 <script>
 const SB='https://dseeuxxfnqqyfxibhtzm.supabase.co',_K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzZWV1eHhmbnFxeWZ4aWJodHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM2NzkzMDAsImV4cCI6MjEwOTI1NTMwMH0.-DHg3KiEh18BGvb7dCxcxDgN-hPaI2eMhUfyBqVRRik';
-let CODE='',S=null,TAB='home',busy=false,PV=false;try{PV=sessionStorage.getItem('npv')==='1'}catch(e){}
+let CODE='',S=null,TAB='home',busy=false,PV=false;try{PV=sessionStorage.getItem('npv')==='1'}catch(e){}if(/[?&]pv=1/.test(location.search)){PV=true;try{sessionStorage.setItem('npv','1')}catch(e){}}
 const inPV=()=>DEMO||!!(PV&&S&&S.role==='admin');
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={todo:'Planned',doing:'In progress',sent:'Sent to you: please review',done:'Validated'};
