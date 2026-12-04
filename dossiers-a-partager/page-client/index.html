@@ -414,6 +414,6 @@ document.addEventListener('input',e=>{const el=e.target;if(!S||inPV())return;
  else if(el.dataset.sum){let o=IT('sum')[0];if(!o){o={id:'sum1',kind:'sum'};S.items.push(o)}o[el.dataset.sum]=el.value;save(o)}
  else if(el.dataset.rep){const q=IT('q').find(x=>x.id===el.dataset.rep);q.rep=el.value;save(q)}});
 /* ---------- boot + live refresh ---------- */
-(async()=>{CODE=localStorage.getItem('ncc')||'';let IN=false;try{IN=sessionStorage.getItem('nin')==='1'}catch(e){}if(!DEMO&&CODE&&IN&&await load(true)){try{if((DEMO||!localStorage.getItem('ng'))){TAB='guide';localStorage.setItem('ng','1')}}catch(e){}render()}else{S=null;render()}})();
+(async()=>{CODE=localStorage.getItem('ncc')||'';let IN=false;try{IN=sessionStorage.getItem('nin')==='1'}catch(e){}const PVU=/[?&]pv=1/.test(location.search);if(!DEMO&&CODE&&(IN||PVU)&&await load(true)){if(PVU&&S&&S.role==='admin'){try{sessionStorage.setItem('nin','1')}catch(e){}TAB='home'}else{try{if((DEMO||!localStorage.getItem('ng'))){TAB='guide';localStorage.setItem('ng','1')}}catch(e){}}render()}else{S=null;render()}})();
 setInterval(async()=>{if(!S||document.hidden)return;const ae=document.activeElement;if(ae&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT'))return;const b=JSON.stringify(S);if(await load(true)&&JSON.stringify(S)!==b)render()},20000);
 </script></body></html>
