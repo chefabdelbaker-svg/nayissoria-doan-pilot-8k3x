@@ -97,7 +97,8 @@ function posts(){const x=v();
  {t:'vid',src:'pack',cap:'Ready to gift: the Ramadan box.'},
  {t:'ph',imgs:['ramadan1','ramadan2'],cta:1,cap:'Ramadan boxes: tray of 26 honeycomb balls, pick your filling. Pre-order is open, link in bio.'},
  {t:'vid',src:'rider',cap:'Delivered to your door, still warm. On The Chefz, HungerStation, Jahez and more.'},
- {t:'ph',imgs:['order1','order2'],apps:1,cap:'Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou and Mrsool. (Example: listings to be confirmed.)'}]}
+ {t:'ph',imgs:['order1','order2'],apps:1,cap:'Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou and Mrsool. (Example: listings to be confirmed.)'},
+ {t:'img',z:0,imgs:[[x.el,0]],cap:'The shop front at night, Rabwa. Opening soon.'}]}
 function tile(p,i){const x=v();
  if(p.t=='vid')return `<div class="v" onclick="post(${i})"><img src="${M+p.src}.jpg"></div>`;
  if(p.t=='img')return `<div class="${p.z?'z':''}" onclick="post(${i})"><img src="${A+p.imgs[0][0]}"></div>`;
@@ -106,10 +107,10 @@ function tile(p,i){const x=v();
  return `<div class="t" onclick="post(${i})">${p.h}</div>`}
 function render(){theme();sw();const x=v();const P=posts();const me=prof==1;
 $('scr').innerHTML=`<div class="top"><span>‹</span><b>${me?'chef.abdelhafid':'doan.khaliat'}</b><span>⋯</span></div>
-<div class="head">${me?`<div class="av lg" style="font:700 26px Georgia,serif;color:var(--ac)">AA</div>`:`<div class="av lg">${hex(x.c,60)}</div>`}<div class="st"><div><b>${P.length}</b>posts</div><div><b>${me?'8,420':following?1241:1240}</b>followers</div><div><b>${me?'310':'12'}</b>following</div></div></div>
+<div class="head">${me?`<div class="av lg" style="font:700 26px Georgia,serif;color:var(--ac)">AA</div>`:`<div class="av lg" style="cursor:pointer" onclick="story(4)">${hex(x.c,60)}</div>`}<div class="st"><div><b>${P.length}</b>posts</div><div><b>${me?'8,420':following?1241:1240}</b>followers</div><div><b>${me?'310':'12'}</b>following</div></div></div>
 <div class="bio">${me?`<b>Abdelhafid Arbi</b><br>Executive chef · bakery consultant<br>Riyadh · building DOAN with the team<br><span class="ac">Example chef page</span>`:`<b>DOAN · Khaliat Al Nahl · خلية النحل</b><br>Honeycomb cakes, trays of 26<br>Rabwa, Riyadh · Pick-up and delivery<br><span class="ac">🌙 Ramadan pre-order is open</span>`}</div>
 <div class="btns"><button class="f" onclick="fol()">${following?'Following':'Follow'}</button><button onclick="story(3)">Message</button>${me?'':'<button class="p" onclick="pre()">Pre-order Ramadan</button>'}</div>
-<div class="hl">${[['🍯','Menu',0],['🌙','Ramadan',1],['🛵','Delivery',4]].map(h=>`<div onclick="story(${h[2]})"><i>${h[0]}</i>${h[1]}</div>`).join('')}</div>
+<div class="hl">${[['🍯','Menu',0],['🌙','Ramadan',1],['🛵','Delivery',5]].map(h=>`<div onclick="story(${h[2]})"><i>${h[0]}</i>${h[1]}</div>`).join('')}</div>
 <div class="grid">${P.map(tile).join('')}</div>
 <p class="mut" style="text-align:center;margin-top:14px">Demo page: followers and account are examples.</p>`}
 function fol(){following=!following;render()}
@@ -132,8 +133,9 @@ function story(i){const S=[['Menu','Honeycomb cakes in trays of 26 balls.','9 fi
 ['Ramadan','Made to be shared at iftar.','Pre-order your tray for the week you want. Pick-up in Rabwa or delivery in Riyadh.','Pre-order now','pre()'],
 ['Pre-order','How it works','1. Choose your fillings  2. Pick the day  3. Pick-up or delivery. You pay on pick-up or at confirmation.','Start','pre()'],
 ['Visit','Rabwa, Riyadh','Pick-up window, open every day. Opening soon. Message us for group and corporate orders.','Pre-order','pre()'],
+['Welcome','DOAN · Khaliat Al Nahl · خلية النحل','Honeycomb cakes, baked fresh in front of you. Trays of 26, 9 fillings, sweet and savoury. Rabwa, Riyadh.','Pre-order Ramadan','pre()'],
 ['Delivery','On the delivery apps','Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou, Mrsool... Example of what is possible, listings to be confirmed.','See the post','post(prof?5:7)']][i];
- const BG=['tray','pack','pack','tray','rider'][i];
+ const BG=['tray','pack','pack','tray','oven','rider'][i];
  $('ov').innerHTML=`<div class="sv"><video src="${M+BG}.mp4" poster="${M+BG}.jpg" autoplay loop muted playsinline></video><div class="shade"></div><div class="bar"><i></i></div><div class="sh"><span class="sa">${hex('#fff',22)}</span><b>doan.khaliat</b><span class="x" onclick="closeOv()">✕</span></div><div class="sb"><h3>${S[0]}</h3><p><b>${S[1]}</b></p><p>${S[2]}</p><button onclick="${S[4]}">${S[3]}</button></div></div>`;$('ov').classList.add('show')}
 function total(){return Object.values(O.q||{}).reduce((a,b)=>a+b,0)}
 function pre(){O={q:{},w:0,m:'pick'};step1()}
