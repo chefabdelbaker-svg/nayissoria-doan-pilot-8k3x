@@ -56,6 +56,14 @@ input.i{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px;font:14px
 .grid .t{background:linear-gradient(155deg,var(--ac),#2a1f14);color:#f6e7c1}
 .story{background:linear-gradient(160deg,var(--ac),#2a1f14)}.cta{background:var(--ac);box-shadow:0 2px 0 #c9a24a}
 .logoPost{background:#fffdf8}.top b{letter-spacing:.3px}
+
+.sv{position:relative;height:100%;overflow:hidden;background:#000;color:#fff}.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv .shade{position:absolute;inset:0;background:linear-gradient(#0008,#0000 25%,#0000 45%,#000d)}
+.sv .bar{position:absolute;top:8px;left:10px;right:10px;height:3px;background:#fff4;border-radius:3px;overflow:hidden}.sv .bar i{display:block;height:100%;background:#fff;width:0;animation:sbar 7s linear forwards}@keyframes sbar{to{width:100%}}
+.sv .sh{position:absolute;top:18px;left:12px;right:12px;display:flex;align-items:center;gap:8px;font-size:13px}.sv .sa{width:30px;height:30px;border-radius:50%;background:#fffdf8cc;display:flex;align-items:center;justify-content:center}
+.sv .sa svg g{stroke:#8a5a2b}.sv .x{margin-left:auto;font-size:20px;cursor:pointer}
+.sv .sb{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 26px;text-align:left}.sv h3{font:600 26px Georgia,serif;margin:0 0 6px}.sv p{margin:4px 0;font-size:14px}
+.sv button{margin-top:12px;border:0;border-radius:22px;padding:10px 20px;background:#fff;color:#111;font:600 14px system-ui;cursor:pointer}
 </style></head><body><div class="w"><div>
 <span class="tag">DEMO · private · nothing is sent or saved</span><h1>DOAN · Instagram, what is possible</h1>
 <p class="sub">A fake but working Instagram page, to show what the shop could do online: a logo and profile in the colours of the chosen identity, real product videos (oven, finished tray, packaging, delivery), stories, a delivery-platform card and a Ramadan pre-order of honeycomb trays. Everything you tap is simulated.</p>
@@ -123,7 +131,8 @@ function story(i){const S=[['Menu','Honeycomb cakes in trays of 26 balls.','9 fi
 ['Pre-order','How it works','1. Choose your fillings  2. Pick the day  3. Pick-up or delivery. You pay on pick-up or at confirmation.','Start','pre()'],
 ['Visit','Rabwa, Riyadh','Pick-up window, open every day. Opening soon. Message us for group and corporate orders.','Pre-order','pre()'],
 ['Delivery','On the delivery apps','Find us on The Chefz, HungerStation, Jahez, Keeta, ToYou, Mrsool... Example of what is possible, listings to be confirmed.','See the card','post(prof?5:7)']][i];
- $('ov').innerHTML=`<div class="story"><h3>${S[0]}</h3><p><b>${S[1]}</b></p><p>${S[2]}</p><button onclick="${S[4]}">${S[3]}</button><button style="background:none;color:#fff;margin-top:8px" onclick="closeOv()">Close</button></div>`;$('ov').classList.add('show')}
+ const BG=['tray','pack','pack','tray','rider'][i];
+ $('ov').innerHTML=`<div class="sv"><video src="${M+BG}.mp4" poster="${M+BG}.jpg" autoplay loop muted playsinline></video><div class="shade"></div><div class="bar"><i></i></div><div class="sh"><span class="sa">${hex('#fff',22)}</span><b>doan.khaliat</b><span class="x" onclick="closeOv()">✕</span></div><div class="sb"><h3>${S[0]}</h3><p><b>${S[1]}</b></p><p>${S[2]}</p><button onclick="${S[4]}">${S[3]}</button></div></div>`;$('ov').classList.add('show')}
 function total(){return Object.values(O.q||{}).reduce((a,b)=>a+b,0)}
 function pre(){O={q:{},w:0,m:'pick'};step1()}
 function step1(){ov('Ramadan pre-order',`<label class="s">1 · Choose your trays (26 balls each)</label>${FILL.map((f,i)=>`<div class="row"><span>${f}</span><span class="q"><button onclick="qq(${i},-1)">−</button><b>${O.q[i]||0}</b><button onclick="qq(${i},1)">+</button></span></div>`).join('')}<div class="mut">Example price: ${PRICE} SAR per tray. Real prices to be confirmed.</div><button class="cta" onclick="${total()?'step2()':'void 0'}" style="${total()?'':'opacity:.4'}">Continue · ${total()} tray${total()==1?'':'s'} · ${total()*PRICE} SAR</button>`)}
