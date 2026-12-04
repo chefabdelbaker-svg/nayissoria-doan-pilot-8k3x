@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DOAN · Live site camera (demo)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17120d;color:#f4ead8;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+.tag{display:inline-block;border:1px solid #c9a24a;color:#e3c374;border-radius:20px;padding:2px 12px;font-size:12px;margin-bottom:12px}
+h1{font:600 28px Georgia,serif;margin:0 0 8px}p.sub{color:#c9b78f;margin:0 0 18px;max-width:760px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.cam{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;touch-action:none;cursor:grab;border:1px solid #3a2e1c}
+.cam.drag{cursor:grabbing}
+.cam video,.cam img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0;will-change:transform;user-select:none;-webkit-user-drag:none}
+.grain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000000d 2px 3px);mix-blend-mode:multiply}
+.hud{position:absolute;left:0;right:0;pointer-events:none;display:flex;justify-content:space-between;padding:10px 14px;font:600 13px ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 1px 3px #000}
+.hud.t{top:0}.hud.b{bottom:0}
+.rec{color:#ff4b4b}.rec::before{content:'●';margin-right:6px;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.2}}
+.demo{position:absolute;top:44px;left:14px;background:#000a;border:1px solid #c9a24a;color:#e3c374;border-radius:6px;padding:2px 8px;font:600 11px system-ui;pointer-events:none}
+.ctl{position:absolute;right:12px;bottom:46px;display:grid;grid-template-columns:repeat(3,38px);gap:4px}
+.ctl button{width:38px;height:38px;border:1px solid #ffffff55;background:#000a;color:#fff;border-radius:8px;font-size:18px;cursor:pointer}
+.ctl button:active{background:#c9a24a}
+.side{background:#201810;border:1px solid #3a2e1c;border-radius:12px;padding:14px}
+.side h3{margin:0 0 8px;font:600 15px Georgia,serif;color:#e3c374}
+.src{display:block;width:100%;text-align:left;border:1px solid #5a4a2e;background:#241b12;color:#f4ead8;border-radius:10px;padding:9px 10px;margin:6px 0;font:inherit;cursor:pointer}
+.src.on{border-color:#c9a24a;background:#33260f}.src small{display:block;color:#a99a78;font-size:12px}
+.src:disabled{opacity:.55;cursor:not-allowed}
+.mut{color:#a99a78;font-size:12.5px}
+.row{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}.row button{border:1px solid #5a4a2e;background:#241b12;color:#f4ead8;border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.sn{display:none}
+</style></head><body><div class="w">
+<span class="tag">DEMO · private · simulated footage</span>
+<h1>DOAN · Watch your site, live</h1>
+<p class="sub">This is what the page will look like once a camera is installed on your shop: you open it from your phone or computer, and you see the works as they happen. You can zoom and move around the picture. For now, the footage is a simulated worksite so that you can try the controls.</p>
+<div class="grid"><div>
+<div class="cam" id="cam"><video id="vid" src="demo-cam.mp4" poster="demo-cam.jpg" autoplay loop muted playsinline></video><div class="grain"></div>
+<div class="hud t"><span class="rec">REC</span><span id="clk"></span></div><div class="demo">DEMO · simulated worksite</div>
+<div class="hud b"><span id="cn">CAM 1 · Shop floor</span><span id="zl">x1.0</span></div>
+<div class="ctl"><span></span><button id="up" title="Up">↑</button><span></span><button id="lf" title="Left">←</button><button id="rs" title="Reset" style="font-size:12px">1:1</button><button id="rt" title="Right">→</button><button id="zi" title="Zoom in">+</button><button id="dn" title="Down">↓</button><button id="zo" title="Zoom out">−</button></div></div>
+<div class="row"><button id="pp">⏸ Pause</button><button id="fs">⛶ Full screen</button><button id="sh">📸 Snapshot (demo)</button></div>
+<p class="mut">Drag the picture to move, scroll or pinch to zoom. Zooming enlarges the picture: it does not change the camera angle, so very high zoom becomes blurry.</p>
+</div>
+<div class="side"><h3>Cameras</h3><div id="srcs"></div>
+<h3 style="margin-top:16px">What you will have</h3>
+<p class="mut">· Live view day and night, from any device<br>· Zoom on any corner of the shop<br>· Daily snapshots kept for the project file<br>· Works progress shown next to the picture</p></div></div>
+</div>
+<script>
+// Camera sources. Today: one simulated clip. When a real camera is installed, add its stream here
+// (an MP4/HLS address or a daily uploaded video) and set "demo" to false: the same controls will work on it.
+const SOURCES=[
+ {id:'demo',name:'CAM 1 · Shop floor',note:'Simulated worksite (demo)',src:'demo-cam.mp4',poster:'demo-cam.jpg',demo:true},
+ {id:'real',name:'CAM 2 · Real camera',note:'To be connected once installed',src:null,demo:false}];
+const $=id=>document.getElementById(id),cam=$('cam'),vid=$('vid');
+let z=1,px=0,py=0;
+function clamp(){const W=cam.clientWidth,H=cam.clientHeight;z=Math.min(4,Math.max(1,z));px=Math.min(0,Math.max(W-W*z,px));py=Math.min(0,Math.max(H-H*z,py))}
+function ap(){clamp();vid.style.transform=`translate(${px}px,${py}px) scale(${z})`;$('zl').textContent='x'+z.toFixed(1)}
+function zoomAt(f,cx,cy){const nz=Math.min(4,Math.max(1,z*f)),r=nz/z;px=cx-(cx-px)*r;py=cy-(cy-py)*r;z=nz;ap()}
+function ctr(f){zoomAt(f,cam.clientWidth/2,cam.clientHeight/2)}
+$('zi').onclick=()=>ctr(1.3);$('zo').onclick=()=>ctr(1/1.3);$('rs').onclick=()=>{z=1;px=py=0;ap()};
+const st=40;$('up').onclick=()=>{py+=st;ap()};$('dn').onclick=()=>{py-=st;ap()};$('lf').onclick=()=>{px+=st;ap()};$('rt').onclick=()=>{px-=st;ap()};
+cam.addEventListener('wheel',e=>{e.preventDefault();const r=cam.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let d0=0,lx=0,ly=0;
+cam.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl'))return;cam.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);lx=e.clientX;ly=e.clientY;cam.classList.add('drag');if(pts.size==2){const a=[...pts.values()];d0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+cam.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size==2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(d0){const r=cam.getBoundingClientRect();zoomAt(d/d0,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top)}d0=d}
+ else{px+=e.clientX-lx;py+=e.clientY-ly;lx=e.clientX;ly=e.clientY;ap()}});
+const up=e=>{pts.delete(e.pointerId);d0=0;if(!pts.size)cam.classList.remove('drag');else{const a=[...pts.values()][0];lx=a[0];ly=a[1]}};
+cam.addEventListener('pointerup',up);cam.addEventListener('pointercancel',up);
+$('pp').onclick=()=>{if(vid.paused){vid.play();$('pp').textContent='⏸ Pause'}else{vid.pause();$('pp').textContent='▶ Play'}};
+$('fs').onclick=()=>{(cam.requestFullscreen||cam.webkitRequestFullscreen||function(){}).call(cam)};
+$('sh').onclick=()=>{$('sh').textContent='📸 Saved (demo only)';setTimeout(()=>$('sh').textContent='📸 Snapshot (demo)',1800)};
+function clock(){const d=new Date(),p=n=>String(n).padStart(2,'0');$('clk').textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'  '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+setInterval(clock,1000);clock();
+function srcs(){$('srcs').innerHTML=SOURCES.map((s,i)=>`<button class="src ${i==0?'on':''}" ${s.src?'':'disabled'} data-i="${i}">${s.name}<small>${s.note}</small></button>`).join('');
+ document.querySelectorAll('.src').forEach(b=>b.onclick=()=>{const s=SOURCES[b.dataset.i];if(!s.src)return;vid.src=s.src;vid.poster=s.poster||'';$('cn').textContent=s.name;document.querySelector('.demo').style.display=s.demo?'block':'none';z=1;px=py=0;ap();document.querySelectorAll('.src').forEach(x=>x.classList.toggle('on',x===b))})}
+srcs();window.addEventListener('resize',ap);ap();
+</script></body></html>
