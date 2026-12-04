@@ -49,8 +49,8 @@ input.i{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px;font:14px
 </style></head><body><div class="w"><div>
 <span class="tag">DEMO · private · nothing is sent or saved</span><h1>DOAN · Instagram, what is possible</h1>
 <p class="sub">A fake but working Instagram page, to show what the shop could do online: a logo and profile in the colours of the chosen identity, real product videos (oven, finished tray, packaging, delivery), stories, a delivery-platform card and a Ramadan pre-order of honeycomb trays. Everything you tap is simulated.</p>
-<div class="pf" id="pf"></div><div class="sw" id="sw"></div>
-<ul class="list"><li>Tap the <b>stories</b> (Menu, Ramadan, Pre-order, Visit).</li><li>Tap a <b>post</b>: the videos play, you can like them.</li><li>Switch between the <b>client page (DOAN)</b> and an <b>example chef page</b>.</li><li>Tap <b>Pre-order Ramadan</b> to place a simulated order.</li></ul>
+<div class="sw" id="sw"></div>
+<ul class="list"><li>Tap the <b>stories</b> (Menu, Ramadan, Pre-order, Visit).</li><li>Tap a <b>post</b>: the videos play, you can like them.</li><li>Tap <b>Pre-order Ramadan</b> to place a simulated order.</li></ul>
 <p class="mut" style="color:#a99a78">Account names, counters, dates, prices and delivery-platform figures are examples. The videos are AI-generated illustrations of the product, not real footage of the shop. No account exists and no order is taken.</p></div>
 <div class="phone" id="ph"><div class="scr" id="scr"></div><div class="nav"><span>⌂</span><span>⌕</span><span>＋</span><span>▶</span><span>☺</span></div><div class="ov" id="ov"></div></div></div>
 <script>
@@ -67,16 +67,9 @@ let cur=0,prof=0,following=false,liked={},O={};
 const $=id=>document.getElementById(id),v=()=>V[cur];
 function hex(c,w){return `<svg viewBox="0 0 58 58" width="${w}" height="${w}"><g fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"><polygon points="20,20 28.66,25 28.66,35 20,40 11.34,35 11.34,25"/><polygon points="37.32,20 45.98,25 45.98,35 37.32,40 28.66,35 28.66,25"/><polygon points="28.66,35 37.32,40 37.32,50 28.66,55 20,50 20,40" fill="${c}" fill-opacity=".18"/></g></svg>`}
 function theme(){document.querySelector('.phone').style.setProperty('--ac',v().c);document.documentElement.style.setProperty('--ac',v().c)}
-function sw(){$('sw').innerHTML=V.map((x,i)=>`<button class="${i==cur?'on':''}" style="--ac:${x.c}" onclick="pick(${i})">${x.n}</button>`).join('');$('pf').innerHTML=['Client · DOAN','Chef · example'].map((t,i)=>`<button class="${i==prof?'on':''}" onclick="prof=${i};closeOv();render()">${t}</button>`).join('')}
+function sw(){$('sw').innerHTML=V.map((x,i)=>`<button class="${i==cur?'on':''}" style="--ac:${x.c}" onclick="pick(${i})">${x.n}</button>`).join('')}
 function pick(i){cur=i;closeOv();render()}
 function posts(){const x=v();
- if(prof==1)return [
- {t:'vid',src:'oven',cap:'Early morning in the kitchen: the honeycomb trays out of the oven. Something new is coming to Rabwa.'},
- {t:'vid',src:'tray',cap:'26 balls, one tray, made to be pulled apart and shared.'},
- {t:'vid',src:'pack',cap:'Packaging matters as much as the bake.'},
- {t:'img',z:1,imgs:[[x.ph,1]],cap:'The shop front in the making, Rabwa, Riyadh.'},
- {t:'txt',h:'Building<br>a brand<br>from A to Z',cap:'From the recipe to the shop front: following the DOAN project step by step.'},
- {t:'vid',src:'rider',cap:'And then it travels.'}];
  return [
  {t:'vid',src:'oven',cap:'Fresh from the oven. Honeycomb cakes, baked in front of you.'},
  {t:'img',z:1,imgs:[[x.ph,1],[x.el,0]],cap:'Our shop front in Rabwa. Opening soon.'},
