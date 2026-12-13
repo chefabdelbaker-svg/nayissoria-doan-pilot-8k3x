@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Rabwa · Comparaison des offres par lot</title>
+<style>
+:root{--bg:#F6F3EA;--card:#fff;--ink:#1B2430;--mut:#6B7684;--line:#DDD6C4;--ok:#1B6B3A;--okbg:#DCEFE3}
+@media(prefers-color-scheme:dark){:root{--bg:#161B22;--card:#202833;--ink:#ECE8DC;--mut:#9AA5B1;--line:#37414E;--ok:#8fe0ad;--okbg:#1f4030}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;padding:16px 18px;max-width:1250px}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 6px}p.n{color:var(--mut);margin:4px 0 10px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--mut)}
+td.n,th.n{text-align:right}input{width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;padding:4px 6px;border-radius:5px}
+input.num{text-align:right;min-width:90px}.tot{font-weight:600}tr.best td{background:var(--okbg)}tr.best td.tot{color:var(--ok)}
+button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:5px 11px;cursor:pointer;font:inherit}
+.sum td{font-weight:600}.warn{color:#B3261E}
+</style></head><body>
+<h1>Rabwa · Comparaison des offres par lot</h1>
+<p class="n">Page privée. Tu saisis les offres reçues (SAR hors TVA) : le total, la TVA et le meilleur prix de chaque lot se calculent seuls. Les saisies restent dans ce navigateur (sur cet appareil) : pense à noter les chiffres ailleurs avant de changer d'appareil.</p>
+<div id="app"></div>
+<h2>Comparaison avec les deux offres globales</h2>
+<table id="ref"><tr><th></th><th class="n">Hors TVA</th><th class="n">TTC (15 %)</th></tr>
+<tr><td>OX Interiors, rév. 03 du 30 novembre (3 lots, façade exclue)</td><td class="n">278 647</td><td class="n">320 444</td></tr>
+<tr><td>Everbuild, offre du 7 décembre (3 lots, façade exclue)</td><td class="n">185 400</td><td class="n">213 210</td></tr>
+<tr class="sum"><td>Meilleurs prix par lot (6 lots, option café comprise ou non selon ta case)</td><td class="n" id="bestT">0</td><td class="n" id="bestTT">0</td></tr>
+<tr><td colspan="3"><label><input type="checkbox" id="optc" style="width:auto"> Inclure l'option café et froid (ligne D) dans les totaux</label></td></tr></table>
+<p class="n">Attention : les offres globales ne couvrent pas exactement le même périmètre que les six lots (ex. pas de coordination, climatisation, vidéosurveillance, étanchéité à l'étage selon l'entreprise). Compare les lignes, pas seulement les totaux.</p>
+<p><button id="reset">Tout effacer</button></p>
+<script>
+const LOTS=['1 · Gros œuvre et finitions','2 · Électricité et éclairage','3 · Climatisation et extraction','4 · Plomberie, évacuation, gaz','5 · Incendie, IT, Wi-Fi, caméras','6 · Agencement, vitrage, joinerie'];
+const COLS=[['a','A · Rez-de-chaussée'],['b','B · Logement personnel'],['c','C · Étage'],['d','D · Option café et froid']];
+const KEY='rabwa_rfq_v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const N=v=>{v=parseFloat(String(v).replace(/[\s,]/g,''));return isNaN(v)?0:v},F=v=>Math.round(v).toLocaleString('fr-FR').replace(/ /g,' ');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function render(){
+ const opt=document.getElementById('optc').checked;let h='',best=0;
+ LOTS.forEach((nm,li)=>{
+  const rows=(S.l&&S.l[li])||[{},{},{}];
+  h+='<h2>Lot '+nm+'</h2><table><tr><th>Entreprise</th>'+COLS.map(c=>'<th class="n">'+c[1]+'</th>').join('')+'<th class="n">Total HT</th><th class="n">TVA 15 %</th><th class="n">Total TTC</th><th>Validité</th><th>Délai (jours ouvrés)</th><th>Garantie</th><th>Remarques</th></tr>';
+  let min=Infinity,mi=-1;
+  rows.forEach((r,ri)=>{const t=N(r.a)+N(r.b)+N(r.c)+(opt?N(r.d):0);r._t=t;if(t>0&&t<min){min=t;mi=ri}});
+  rows.forEach((r,ri)=>{const t=r._t;h+='<tr class="'+(ri===mi?'best':'')+'"><td><input data-l="'+li+'" data-r="'+ri+'" data-k="name" value="'+(r.name||'').replace(/"/g,'&quot;')+'" placeholder="Nom"></td>'+COLS.map(c=>'<td><input class="num" inputmode="decimal" data-l="'+li+'" data-r="'+ri+'" data-k="'+c[0]+'" value="'+(r[c[0]]||'')+'"></td>').join('')+'<td class="n tot">'+(t?F(t):'')+'</td><td class="n">'+(t?F(t*.15):'')+'</td><td class="n">'+(t?F(t*1.15):'')+'</td>'+['val','lead','war','note'].map(k=>'<td><input data-l="'+li+'" data-r="'+ri+'" data-k="'+k+'" value="'+(r[k]||'').replace(/"/g,'&quot;')+'"></td>').join('')+'</tr>'});
+  h+='</table><button data-add="'+li+'">+ ajouter une entreprise</button>';
+  if(mi>=0)best+=min;
+ });
+ document.getElementById('app').innerHTML=h;
+ document.getElementById('bestT').textContent=F(best);document.getElementById('bestTT').textContent=F(best*1.15);
+ document.querySelectorAll('#app input').forEach(i=>i.oninput=()=>{S.l=S.l||{};const l=+i.dataset.l,r=+i.dataset.r;S.l[l]=S.l[l]||[{},{},{}];S.l[l][r]=S.l[l][r]||{};S.l[l][r][i.dataset.k]=i.value;save();const a=document.activeElement.dataset;partial(a)});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const l=+b.dataset.add;S.l=S.l||{};S.l[l]=S.l[l]||[{},{},{}];S.l[l].push({});save();render()});
+}
+function partial(a){const x=document.activeElement;const l=x.dataset.l,r=x.dataset.r,k=x.dataset.k;render();const n=document.querySelector('[data-l="'+l+'"][data-r="'+r+'"][data-k="'+k+'"]');if(n){n.focus();const v=n.value;n.value='';n.value=v}}
+document.getElementById('optc').onchange=()=>{S.opt=document.getElementById('optc').checked;save();render()};
+document.getElementById('reset').onclick=()=>{if(confirm('Tout effacer ?')){S={};save();document.getElementById('optc').checked=false;render()}};
+document.getElementById('optc').checked=!!S.opt;render();
+</script></body></html>
